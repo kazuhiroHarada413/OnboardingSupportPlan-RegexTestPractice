@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicPod 正規表現テスト対象ページ</title>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #24B857;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        h2 {
+            color: #24B857;
+            border-bottom: 2px solid #24B857;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .section {
+            margin-bottom: 40px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .test-case {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #24B857;
+        }
+        .test-case h3 {
+            margin-top: 0;
+            color: #24B857;
+        }
+        .pattern-id {
+            font-weight: bold;
+            color: #24B857;
+            margin-right: 10px;
+        }
+        .test-content {
+            font-family: monospace;
+            background: #f3f3f3;
+            padding: 8px;
+            border-radius: 4px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        .test-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .test-item {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .test-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        /* 動的コンテンツとID用のスタイル */
+        .dynamic-id {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .product {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .price {
+            color: #e44;
+            font-weight: bold;
+        }
+        .code {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .error-message {
+            color: #e44;
+            background: #fff0f0;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .order-info {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .phone {
+            margin: 5px 0;
+        }
+        .date {
+            color: #666;
+        }
+        .email {
+            color: #24B857;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MagicPod 正規表現テスト対象ページ</h1>
+        <p>MagicPodで正規表現を練習するためのサンプルコンテンツです</p>
+    </header>
+
+    <div class="section">
+        <h2>基本パターン: 数値と単純文字列</h2>
+        
+        <!-- 数字のみのパターン -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン01:</span> 数字のみ</h3>
+            <div class="test-group">
+                <div class="test-item">
+                    <div class="test-label">数字のみの値:</div>
+                    <div class="test-content" id="numeric-values">
+123
+12345
+0
+                    </div>
+                </div>
+                <div class="test-item">
+                    <div class="test-label">混合値:</div>
+                    <div class="test-content" id="mixed-values">
+abc123
+123abc
+1.23
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- メールアドレスパターン -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン02:</span> メールアドレス</h3>
+            <div class="test-group">
+                <div class="test-item">
+                    <div class="test-label">有効なメールアドレス:</div>
+                    <div class="test-content" id="valid-emails">
+<span class="email">test@example.com</span>
+<span class="email">info@company.co.jp</span>
+<span class="email">user.name+tag@domain.org</span>
+                    </div>
+                </div>
+                <div class="test-item">
+                    <div class="test-label">無効なメールアドレス:</div>
+                    <div class="test-content" id="invalid-emails">
+<span class="email">test@example</span>
+<span class="email">@domain.com</span>
+<span class="email">user@.com</span>
+<span class="email">test@example..com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 郵便番号パターン -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン03:</span> 日本の郵便番号</h3>
+            <div class="test-group">
+                <div class="test-item">
+                    <div class="test-label">有効な郵便番号:</div>
+                    <div class="test-content" id="valid-zipcodes">
+123-4567
+000-0000
+999-9999
+                    </div>
+                </div>
+                <div class="test-item">
+                    <div class="test-label">無効な郵便番号:</div>
+                    <div class="test-content" id="invalid-zipcodes">
+1234567
+123-456
+123-45678
+123４５６７
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>応用パターン: 日付、URL、金額</h2>
+        
+        <!-- 日付パターン -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン04:</span> 日付形式</h3>
+            <div class="test-group">
+                <div class="test-item">
+                    <div class="test-label">有効な日付:</div>
+                    <div class="test-content" id="valid-dates">
+<span class="date">2023/05/21</span>
+<span class="date">1999/12/31</span>
+<span class="date">2025/01/01</span>
+                    </div>
+                </div>
+                <div class="test-item">
+                    <div class="test-label">無効/異なる形式の日付:</div>
+                    <div class="test-content" id="invalid-dates">
+<span class="date">23/05/21</span>
+<span class="date">2023-05-21</span>
+<span class="date">2023/5/21</span>
+<span class="date">2023年05月21日</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- URLパターン -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン05:</span> URL</h3>
+            <div class="test-group">
+                <div class="test-item">
+                    <div class="test-label">有効なURL:</div>
+                    <div class="test-content" id="valid-urls">
+<a href="https://example.com">https://example.com</a>
+<a href="http://test.co.jp/page">http://test.co.jp/page</a>
+<a href="https://subdomain.example.org/path?query=value">https://subdomain.example.org/path?query=value</a>
+                    </div>
+                </div>
+                <div class="test-item">
+                    <div class="test-label">無効/異なる形式のURL:</div>
+                    <div class="test-content" id="invalid-urls">
+<a href="#">example.com</a>
+<a href="#">ftp://example.com</a>
+<a href="#">https:/example.com</a>
+<a href="#">http:/</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 金額パターン -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン06:</span> 金額表記</h3>
+            <div class="test-group">
+                <div class="test-item">
+                    <div class="test-label">有効な金額表記:</div>
+                    <div class="test-content" id="valid-prices">
+<span class="price">¥1000</span>
+<span class="price">¥1,000</span>
+<span class="price">¥1,234,567</span>
+                    </div>
+                </div>
+                <div class="test-item">
+                    <div class="test-label">異なる金額表記:</div>
+                    <div class="test-content" id="invalid-prices">
+<span class="price">1000円</span>
+<span class="price">\1000</span>
+<span class="price">¥1.000</span>
+<span class="price">¥,100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>MagicPod活用パターン</h2>
+        
+        <!-- 動的ID要素 -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン07:</span> 動的ID要素</h3>
+            <div class="test-content" id="dynamic-ids">
+<div id="item-1a2b3c4d" class="dynamic-id">商品A (ID: item-1a2b3c4d)</div>
+<div id="item-ffffffff" class="dynamic-id">商品B (ID: item-ffffffff)</div>
+<div id="item-12345678" class="dynamic-id">商品C (ID: item-12345678)</div>
+<div id="item-xyz" class="dynamic-id">無効な商品 (ID: item-xyz)</div>
+<div id="item-123" class="dynamic-id">無効な商品 (ID: item-123)</div>
+<div id="item_1a2b3c4d" class="dynamic-id">別形式の商品 (ID: item_1a2b3c4d)</div>
+            </div>
+        </div>
+
+        <!-- エラーメッセージ -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン08:</span> エラーメッセージ</h3>
+            <div class="test-content" id="error-messages">
+<div class="error-message">エラー: E-1001</div>
+<div class="error-message">エラーコード：AUTH-504</div>
+<div class="error-message">エラー E-TIMEOUT</div>
+<div class="error-message">エラーが発生しました</div>
+<div class="error-message">E-1001</div>
+<div class="error-message">WARNING-CODE</div>
+<div class="error-message">エラー説明: タイムアウト</div>
+            </div>
+        </div>
+
+        <!-- 注文情報 -->
+        <div class="test-case">
+            <h3><span class="pattern-id">パターン09:</span> 注文情報</h3>
+            <div class="test-content" id="order-info">
+<div class="order-info">
+    <h4>注文詳細</h4>
+    <p>注文番号: ORDER-12345</p>
+    <p>お届け日: 2023/06/15</p>
+</div>
+<div class="order-info">
+    <h4>注文詳細</h4>
+    <p>注文番号：A-123-456</p>
+    <p>お届け日: 2023/06/20</p>
+</div>
+<div class="order-info">
+    <h4>注文詳細</h4>
+    <p>ご注文ありがとうございます。注文番号: XYZ-789</p>
+    <p>お届け日: 2023/06/25</p>
+</div>
+<div class="order-info">
+    <h4>注文詳細</h4>
+    <p>注文コード: ORDER-12345</p>
+    <p>お届け日: 2023/06/30</p>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>ハンズオン課題用サンプル</h2>
+        
+        <!-- 電話番号課題 -->
+        <div class="test-case">
+            <h3>電話番号サンプル</h3>
+            <div class="test-content" id="phone-numbers">
+<div class="phone">03-1234-5678</div>
+<div class="phone">0120-123-456</div>
+<div class="phone">090-1234-5678</div>
+<div class="phone">1234-5678</div>
+<div class="phone">03-123-4567</div>
+<div class="phone">090-12345-678</div>
+<div class="phone">０９０-１２３４-５６７８</div>
+            </div>
+        </div>
+
+        <!-- 商品コード課題 -->
+        <div class="test-case">
+            <h3>商品コードサンプル</h3>
+            <div class="test-content" id="product-codes">
+<div class="product">
+    <div>
+        <div>商品名: テスト商品A</div>
+        <div class="code">（SKU-12345）</div>
+    </div>
+</div>
+<div class="product">
+    <div>
+        <div>商品名: サンプル商品B</div>
+        <div class="code">（SKU-67890）</div>
+    </div>
+</div>
+<div class="product">
+    <div>商品コード「SKU-ABCDE」の商品は在庫切れです</div>
+</div>
+<div class="product">
+    <div class="code">SKU-XYZ123: 特別価格商品</div>
+</div>
+            </div>
+        </div>
+
+        <!-- 価格抽出課題 -->
+        <div class="test-case">
+            <h3>価格表示サンプル</h3>
+            <div class="test-content" id="price-extraction">
+<div class="price">販売価格: 1,980円（税込）</div>
+<div class="price">特別価格: 12,800円（税込）</div>
+<div class="price">プロモーション価格：9,800円 → 7,980円（税込）</div>
+<div class="price">無料</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
