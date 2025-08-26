@@ -60,7 +60,12 @@
             padding: 8px;
             border-radius: 4px;
             margin: 10px 0;
-            white-space: pre-wrap;
+        }
+        .test-content > div {
+            padding: 5px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 3px;
         }
         .test-group {
             display: flex;
@@ -82,7 +87,7 @@
         
         /* 動的コンテンツとID用のスタイル */
         .dynamic-id {
-            margin: 10px 0;
+            margin: 5px 0;
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
@@ -90,7 +95,7 @@
         .product {
             display: flex;
             align-items: center;
-            margin: 10px 0;
+            margin: 5px 0;
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
@@ -108,7 +113,7 @@
             background: #fff0f0;
             padding: 10px;
             border-radius: 4px;
-            margin: 10px 0;
+            margin: 5px 0;
         }
         .order-info {
             background: #f8f8f8;
@@ -143,17 +148,17 @@
                 <div class="test-item">
                     <div class="test-label">数字のみの値:</div>
                     <div class="test-content" id="numeric-values">
-123
-12345
-0
+                        <div id="num-1">123</div>
+                        <div id="num-2">12345</div>
+                        <div id="num-3">0</div>
                     </div>
                 </div>
                 <div class="test-item">
                     <div class="test-label">混合値:</div>
                     <div class="test-content" id="mixed-values">
-abc123
-123abc
-1.23
+                        <div id="mixed-1">abc123</div>
+                        <div id="mixed-2">123abc</div>
+                        <div id="mixed-3">1.23</div>
                     </div>
                 </div>
             </div>
@@ -166,18 +171,18 @@ abc123
                 <div class="test-item">
                     <div class="test-label">有効なメールアドレス:</div>
                     <div class="test-content" id="valid-emails">
-<span class="email">test@example.com</span>
-<span class="email">info@company.co.jp</span>
-<span class="email">user.name+tag@domain.org</span>
+                        <div id="email-1"><span class="email">test@example.com</span></div>
+                        <div id="email-2"><span class="email">info@company.co.jp</span></div>
+                        <div id="email-3"><span class="email">user.name+tag@domain.org</span></div>
                     </div>
                 </div>
                 <div class="test-item">
                     <div class="test-label">無効なメールアドレス:</div>
                     <div class="test-content" id="invalid-emails">
-<span class="email">test@example</span>
-<span class="email">@domain.com</span>
-<span class="email">user@.com</span>
-<span class="email">test@example..com</span>
+                        <div id="invalid-email-1"><span class="email">test@example</span></div>
+                        <div id="invalid-email-2"><span class="email">@domain.com</span></div>
+                        <div id="invalid-email-3"><span class="email">user@.com</span></div>
+                        <div id="invalid-email-4"><span class="email">test@example..com</span></div>
                     </div>
                 </div>
             </div>
@@ -190,18 +195,18 @@ abc123
                 <div class="test-item">
                     <div class="test-label">有効な郵便番号:</div>
                     <div class="test-content" id="valid-zipcodes">
-123-4567
-000-0000
-999-9999
+                        <div id="zipcode-1">123-4567</div>
+                        <div id="zipcode-2">000-0000</div>
+                        <div id="zipcode-3">999-9999</div>
                     </div>
                 </div>
                 <div class="test-item">
                     <div class="test-label">無効な郵便番号:</div>
                     <div class="test-content" id="invalid-zipcodes">
-1234567
-123-456
-123-45678
-123４５６７
+                        <div id="invalid-zipcode-1">1234567</div>
+                        <div id="invalid-zipcode-2">123-456</div>
+                        <div id="invalid-zipcode-3">123-45678</div>
+                        <div id="invalid-zipcode-4">123４５６７</div>
                     </div>
                 </div>
             </div>
@@ -218,18 +223,18 @@ abc123
                 <div class="test-item">
                     <div class="test-label">有効な日付:</div>
                     <div class="test-content" id="valid-dates">
-<span class="date">2023/05/21</span>
-<span class="date">1999/12/31</span>
-<span class="date">2025/01/01</span>
+                        <div id="date-1"><span class="date">2023/05/21</span></div>
+                        <div id="date-2"><span class="date">1999/12/31</span></div>
+                        <div id="date-3"><span class="date">2025/01/01</span></div>
                     </div>
                 </div>
                 <div class="test-item">
                     <div class="test-label">無効/異なる形式の日付:</div>
                     <div class="test-content" id="invalid-dates">
-<span class="date">23/05/21</span>
-<span class="date">2023-05-21</span>
-<span class="date">2023/5/21</span>
-<span class="date">2023年05月21日</span>
+                        <div id="invalid-date-1"><span class="date">23/05/21</span></div>
+                        <div id="invalid-date-2"><span class="date">2023-05-21</span></div>
+                        <div id="invalid-date-3"><span class="date">2023/5/21</span></div>
+                        <div id="invalid-date-4"><span class="date">2023年05月21日</span></div>
                     </div>
                 </div>
             </div>
@@ -242,18 +247,18 @@ abc123
                 <div class="test-item">
                     <div class="test-label">有効なURL:</div>
                     <div class="test-content" id="valid-urls">
-<a href="https://example.com">https://example.com</a>
-<a href="http://test.co.jp/page">http://test.co.jp/page</a>
-<a href="https://subdomain.example.org/path?query=value">https://subdomain.example.org/path?query=value</a>
+                        <div id="url-1"><a href="https://example.com">https://example.com</a></div>
+                        <div id="url-2"><a href="http://test.co.jp/page">http://test.co.jp/page</a></div>
+                        <div id="url-3"><a href="https://subdomain.example.org/path?query=value">https://subdomain.example.org/path?query=value</a></div>
                     </div>
                 </div>
                 <div class="test-item">
                     <div class="test-label">無効/異なる形式のURL:</div>
                     <div class="test-content" id="invalid-urls">
-<a href="#">example.com</a>
-<a href="#">ftp://example.com</a>
-<a href="#">https:/example.com</a>
-<a href="#">http:/</a>
+                        <div id="invalid-url-1"><a href="#">example.com</a></div>
+                        <div id="invalid-url-2"><a href="#">ftp://example.com</a></div>
+                        <div id="invalid-url-3"><a href="#">https:/example.com</a></div>
+                        <div id="invalid-url-4"><a href="#">http:/</a></div>
                     </div>
                 </div>
             </div>
@@ -266,18 +271,18 @@ abc123
                 <div class="test-item">
                     <div class="test-label">有効な金額表記:</div>
                     <div class="test-content" id="valid-prices">
-<span class="price">¥1000</span>
-<span class="price">¥1,000</span>
-<span class="price">¥1,234,567</span>
+                        <div id="price-1"><span class="price">¥1000</span></div>
+                        <div id="price-2"><span class="price">¥1,000</span></div>
+                        <div id="price-3"><span class="price">¥1,234,567</span></div>
                     </div>
                 </div>
                 <div class="test-item">
                     <div class="test-label">異なる金額表記:</div>
                     <div class="test-content" id="invalid-prices">
-<span class="price">1000円</span>
-<span class="price">\1000</span>
-<span class="price">¥1.000</span>
-<span class="price">¥,100</span>
+                        <div id="invalid-price-1"><span class="price">1000円</span></div>
+                        <div id="invalid-price-2"><span class="price">\1000</span></div>
+                        <div id="invalid-price-3"><span class="price">¥1.000</span></div>
+                        <div id="invalid-price-4"><span class="price">¥,100</span></div>
                     </div>
                 </div>
             </div>
@@ -291,12 +296,12 @@ abc123
         <div class="test-case">
             <h3><span class="pattern-id">パターン07:</span> 動的ID要素</h3>
             <div class="test-content" id="dynamic-ids">
-<div id="item-1a2b3c4d" class="dynamic-id">商品A (ID: item-1a2b3c4d)</div>
-<div id="item-ffffffff" class="dynamic-id">商品B (ID: item-ffffffff)</div>
-<div id="item-12345678" class="dynamic-id">商品C (ID: item-12345678)</div>
-<div id="item-xyz" class="dynamic-id">無効な商品 (ID: item-xyz)</div>
-<div id="item-123" class="dynamic-id">無効な商品 (ID: item-123)</div>
-<div id="item_1a2b3c4d" class="dynamic-id">別形式の商品 (ID: item_1a2b3c4d)</div>
+                <div id="item-1a2b3c4d" class="dynamic-id">商品A (ID: item-1a2b3c4d)</div>
+                <div id="item-ffffffff" class="dynamic-id">商品B (ID: item-ffffffff)</div>
+                <div id="item-12345678" class="dynamic-id">商品C (ID: item-12345678)</div>
+                <div id="item-xyz" class="dynamic-id">無効な商品 (ID: item-xyz)</div>
+                <div id="item-123" class="dynamic-id">無効な商品 (ID: item-123)</div>
+                <div id="item_1a2b3c4d" class="dynamic-id">別形式の商品 (ID: item_1a2b3c4d)</div>
             </div>
         </div>
 
@@ -304,13 +309,13 @@ abc123
         <div class="test-case">
             <h3><span class="pattern-id">パターン08:</span> エラーメッセージ</h3>
             <div class="test-content" id="error-messages">
-<div class="error-message">エラー: E-1001</div>
-<div class="error-message">エラーコード：AUTH-504</div>
-<div class="error-message">エラー E-TIMEOUT</div>
-<div class="error-message">エラーが発生しました</div>
-<div class="error-message">E-1001</div>
-<div class="error-message">WARNING-CODE</div>
-<div class="error-message">エラー説明: タイムアウト</div>
+                <div id="error-1" class="error-message">エラー: E-1001</div>
+                <div id="error-2" class="error-message">エラーコード：AUTH-504</div>
+                <div id="error-3" class="error-message">エラー E-TIMEOUT</div>
+                <div id="error-4" class="error-message">エラーが発生しました</div>
+                <div id="error-5" class="error-message">E-1001</div>
+                <div id="error-6" class="error-message">WARNING-CODE</div>
+                <div id="error-7" class="error-message">エラー説明: タイムアウト</div>
             </div>
         </div>
 
@@ -318,26 +323,26 @@ abc123
         <div class="test-case">
             <h3><span class="pattern-id">パターン09:</span> 注文情報</h3>
             <div class="test-content" id="order-info">
-<div class="order-info">
-    <h4>注文詳細</h4>
-    <p>注文番号: ORDER-12345</p>
-    <p>お届け日: 2023/06/15</p>
-</div>
-<div class="order-info">
-    <h4>注文詳細</h4>
-    <p>注文番号：A-123-456</p>
-    <p>お届け日: 2023/06/20</p>
-</div>
-<div class="order-info">
-    <h4>注文詳細</h4>
-    <p>ご注文ありがとうございます。注文番号: XYZ-789</p>
-    <p>お届け日: 2023/06/25</p>
-</div>
-<div class="order-info">
-    <h4>注文詳細</h4>
-    <p>注文コード: ORDER-12345</p>
-    <p>お届け日: 2023/06/30</p>
-</div>
+                <div id="order-1" class="order-info">
+                    <h4>注文詳細</h4>
+                    <p>注文番号: ORDER-12345</p>
+                    <p>お届け日: 2023/06/15</p>
+                </div>
+                <div id="order-2" class="order-info">
+                    <h4>注文詳細</h4>
+                    <p>注文番号：A-123-456</p>
+                    <p>お届け日: 2023/06/20</p>
+                </div>
+                <div id="order-3" class="order-info">
+                    <h4>注文詳細</h4>
+                    <p>ご注文ありがとうございます。注文番号: XYZ-789</p>
+                    <p>お届け日: 2023/06/25</p>
+                </div>
+                <div id="order-4" class="order-info">
+                    <h4>注文詳細</h4>
+                    <p>注文コード: ORDER-12345</p>
+                    <p>お届け日: 2023/06/30</p>
+                </div>
             </div>
         </div>
     </div>
@@ -349,13 +354,13 @@ abc123
         <div class="test-case">
             <h3>電話番号サンプル</h3>
             <div class="test-content" id="phone-numbers">
-<div class="phone">03-1234-5678</div>
-<div class="phone">0120-123-456</div>
-<div class="phone">090-1234-5678</div>
-<div class="phone">1234-5678</div>
-<div class="phone">03-123-4567</div>
-<div class="phone">090-12345-678</div>
-<div class="phone">０９０-１２３４-５６７８</div>
+                <div id="phone-1" class="phone">03-1234-5678</div>
+                <div id="phone-2" class="phone">0120-123-456</div>
+                <div id="phone-3" class="phone">090-1234-5678</div>
+                <div id="phone-4" class="phone">1234-5678</div>
+                <div id="phone-5" class="phone">03-123-4567</div>
+                <div id="phone-6" class="phone">090-12345-678</div>
+                <div id="phone-7" class="phone">０９０-１２３４-５６７８</div>
             </div>
         </div>
 
@@ -363,24 +368,24 @@ abc123
         <div class="test-case">
             <h3>商品コードサンプル</h3>
             <div class="test-content" id="product-codes">
-<div class="product">
-    <div>
-        <div>商品名: テスト商品A</div>
-        <div class="code">（SKU-12345）</div>
-    </div>
-</div>
-<div class="product">
-    <div>
-        <div>商品名: サンプル商品B</div>
-        <div class="code">（SKU-67890）</div>
-    </div>
-</div>
-<div class="product">
-    <div>商品コード「SKU-ABCDE」の商品は在庫切れです</div>
-</div>
-<div class="product">
-    <div class="code">SKU-XYZ123: 特別価格商品</div>
-</div>
+                <div id="product-1" class="product">
+                    <div>
+                        <div>商品名: テスト商品A</div>
+                        <div class="code">（SKU-12345）</div>
+                    </div>
+                </div>
+                <div id="product-2" class="product">
+                    <div>
+                        <div>商品名: サンプル商品B</div>
+                        <div class="code">（SKU-67890）</div>
+                    </div>
+                </div>
+                <div id="product-3" class="product">
+                    <div>商品コード「SKU-ABCDE」の商品は在庫切れです</div>
+                </div>
+                <div id="product-4" class="product">
+                    <div class="code">SKU-XYZ123: 特別価格商品</div>
+                </div>
             </div>
         </div>
 
@@ -388,10 +393,10 @@ abc123
         <div class="test-case">
             <h3>価格表示サンプル</h3>
             <div class="test-content" id="price-extraction">
-<div class="price">販売価格: 1,980円（税込）</div>
-<div class="price">特別価格: 12,800円（税込）</div>
-<div class="price">プロモーション価格：9,800円 → 7,980円（税込）</div>
-<div class="price">無料</div>
+                <div id="price-extract-1" class="price">販売価格: 1,980円（税込）</div>
+                <div id="price-extract-2" class="price">特別価格: 12,800円（税込）</div>
+                <div id="price-extract-3" class="price">プロモーション価格：9,800円 → 7,980円（税込）</div>
+                <div id="price-extract-4" class="price">無料</div>
             </div>
         </div>
     </div>
